@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Simulador de Crédito Personal | Moderno</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <h1>CRÉDITO PERSONAL</h1>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- Columna izquierda: DATOS DEL CRÉDITO -->
+        <div class="datos-credito-section">
+            <div class="titulo-seccion-moderno">
+                <i class="fas fa-file-invoice"></i> DATOS DEL CRÉDITO
+            </div>
+            <div class="formulario-moderno">
+                <div class="input-group">
+                    <label>Nombre del Cliente:</label>
+                    <input type="text" id="cliente" placeholder="Nombre completo">
+                </div>
+                <div class="input-group">
+                    <label>Monto Solicitado ($):</label>
+                    <input type="text" id="monto" value="10000" inputmode="numeric">
+                </div>
+                <div class="input-group">
+                    <label>Comisión por Apertura (%):</label>
+                    <select id="comision">
+                        <option value="0">0%</option>
+                        <option value="1">1%</option>
+                        <option value="2" selected>2%</option>
+                        <option value="3">3%</option>
+                        <option value="4">4%</option>
+                        <option value="5">5%</option>
+                        <option value="6">6%</option>
+                        <option value="7">7%</option>
+                        <option value="8">8%</option>
+                        <option value="9">9%</option>
+                        <option value="10">10%</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tasa de Interés Anual (%):</label>
+                    <select id="tasa">
+                        <option value="10">10%</option>
+                        <option value="12">12%</option>
+                        <option value="14">14%</option>
+                        <option value="16">16%</option>
+                        <option value="18">18%</option>
+                        <option value="20">20%</option>
+                        <option value="22" selected>22%</option>
+                        <option value="24">24%</option>
+                        <option value="26">26%</option>
+                        <option value="28">28%</option>
+                        <option value="30">30%</option>
+                        <option value="32">32%</option>
+                        <option value="34">34%</option>
+                        <option value="36">36%</option>
+                        <option value="38">38%</option>
+                        <option value="40">40%</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Plazo del Crédito:</label>
+                    <select id="plazo">
+                        <option value="12">12 meses</option>
+                        <option value="24">24 meses</option>
+                        <option value="36" selected>36 meses</option>
+                        <option value="48">48 meses</option>
+                        <option value="60">60 meses</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>IVA (%):</label>
+                    <select id="iva">
+                        <option value="0">0%</option>
+                        <option value="8">8%</option>
+                        <option value="16" selected>16%</option>
+                        <option value="21">21%</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: RESUMEN DEL CRÉDITO -->
+        <div class="resumen-moderno">
+            <h2><i class="fas fa-chart-pie"></i> RESUMEN DEL CRÉDITO</h2>
+            <div class="resumen-cards">
+                <div class="resumen-item">
+                    <div class="resumen-label">Total a financiar</div>
+                    <div class="resumen-valor">$<span id="totalFinanciar">0.00</span></div>
+                </div>
+                <div class="resumen-item">
+                    <div class="resumen-label">Pago Mensual Promedio</div>
+                    <div class="resumen-valor">$<span id="pagoMensual">0.00</span></div>
+                </div>
+                <div class="resumen-item">
+                    <div class="resumen-label">Total Pagado</div>
+                    <div class="resumen-valor">$<span id="totalPagado">0.00</span></div>
+                </div>
+            </div>
+            <div class="botones-modernos">
+                <button id="btn-calcular" class="btn">
+                    <i class="fas fa-calculator"></i> Cotizar
+                </button>
+                <button id="btn-limpiar" class="btn btn-secundario">
+                    <i class="fas fa-eraser"></i> Limpiar
+                </button>
+                <button id="btn-pdf" class="btn btn-secundario">
+                    <i class="fas fa-print"></i> Imprimir PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de amortización -->
+    <div class="tabla-container">
+        <h2><i class="fas fa-table"></i> TABLA DE AMORTIZACIÓN</h2>
+        <div class="tabla-wrapper">
+            <table id="tabla-amortizacion">
+                <thead>
+                    <tr>
+                        <th>Mes</th>
+                        <th>Saldo Inicial</th>
+                        <th>Capital</th>
+                        <th>Interés</th>
+                        <th>IVA</th>
+                        <th>Pago</th>
+                        <th>Saldo Final</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="empty-row">
+                        <td colspan="7">
+                            Genera una cotización para ver los resultados
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="notas">
+        <h3><i class="fas fa-pen-alt"></i> Notas:</h3>
+        <ul>
+            <li>El cálculo utiliza amortización constante.</li>
+            <li>Los intereses se calculan sobre saldo insoluto.</li>
+            <li>Se aplica IVA sobre los intereses generados.</li>
+            <li>Los resultados son únicamente informativos.</li>
+        </ul>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
